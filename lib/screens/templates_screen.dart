@@ -83,11 +83,15 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen>
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _navigateToForm(context),
-        icon: const Icon(Icons.add),
-        label: const Text('Create'),
+      floatingActionButton: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 90),
+        child: FloatingActionButton.extended(
+          onPressed: () => _navigateToForm(context),
+          icon: const Icon(Icons.add),
+          label: const Text('Create Template'),
+        ),
       ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       body: filteredTemplates.isEmpty
           ? _buildEmptyState(context)
           : GridView.builder(
